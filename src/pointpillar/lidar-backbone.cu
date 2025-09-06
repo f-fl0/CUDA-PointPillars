@@ -76,7 +76,7 @@ private:
     float *cls_ = nullptr;
     float *box_ = nullptr;
     float *dir_ = nullptr;
-    std::vector<int> cls_dims_, box_dims_, dir_dims_;
+    std::vector<int64_t> cls_dims_, box_dims_, dir_dims_;
 };
 
 std::shared_ptr<Backbone> create_backbone(const std::string& model) {
