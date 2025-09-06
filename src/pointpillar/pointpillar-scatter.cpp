@@ -62,7 +62,7 @@ PPScatterPlugin::PPScatterPlugin(size_t h, size_t w)
 {
 }
 
-PPScatterPlugin::PPScatterPlugin(const void* data, size_t length)
+PPScatterPlugin::PPScatterPlugin(const void* data, size_t /*length*/)
 {
     const char* d = reinterpret_cast<const char*>(data);
     feature_y_size_ = readFromBuffer<size_t>(d);
@@ -77,7 +77,7 @@ nvinfer1::IPluginV2DynamicExt* PPScatterPlugin::clone() const noexcept
 }
 
 nvinfer1::DimsExprs PPScatterPlugin::getOutputDimensions(
-    int outputIndex, const nvinfer1::DimsExprs* inputs, int nbInputs, nvinfer1::IExprBuilder& exprBuilder) noexcept
+    int outputIndex, const nvinfer1::DimsExprs* inputs, int /*nbInputs*/, nvinfer1::IExprBuilder& exprBuilder) noexcept
 {
     assert(outputIndex == 0);
     nvinfer1::DimsExprs output;
@@ -115,20 +115,20 @@ bool PPScatterPlugin::supportsFormatCombination(
     return false;
 }
 
-void PPScatterPlugin::configurePlugin(const nvinfer1::DynamicPluginTensorDesc* in, int nbInputs,
-    const nvinfer1::DynamicPluginTensorDesc* out, int nbOutputs) noexcept
+void PPScatterPlugin::configurePlugin(const nvinfer1::DynamicPluginTensorDesc* /*in*/, int /*nbInputs*/,
+    const nvinfer1::DynamicPluginTensorDesc* /*out*/, int /*nbOutputs*/) noexcept
 {
     return;
 }
 
-size_t PPScatterPlugin::getWorkspaceSize(const nvinfer1::PluginTensorDesc* inputs, int nbInputs,
-    const nvinfer1::PluginTensorDesc* outputs, int nbOutputs) const noexcept
+size_t PPScatterPlugin::getWorkspaceSize(const nvinfer1::PluginTensorDesc* /*inputs*/, int /*nbInputs*/,
+    const nvinfer1::PluginTensorDesc* /*outputs*/, int /*nbOutputs*/) const noexcept
 {
     return 0;
 }
 
 int PPScatterPlugin::enqueue(const nvinfer1::PluginTensorDesc* inputDesc,
-    const nvinfer1::PluginTensorDesc* outputDesc, const void* const* inputs, void* const* outputs, void* workspace,
+    const nvinfer1::PluginTensorDesc* /*outputDesc*/, const void* const* inputs, void* const* outputs, void* /*workspace*/,
     cudaStream_t stream) noexcept
 {
     try
@@ -190,7 +190,7 @@ int PPScatterPlugin::enqueue(const nvinfer1::PluginTensorDesc* inputDesc,
 }
 
 nvinfer1::DataType PPScatterPlugin::getOutputDataType(
-    int index, const nvinfer1::DataType* inputTypes, int nbInputs) const noexcept
+    int /*index*/, const nvinfer1::DataType* inputTypes, int /*nbInputs*/) const noexcept
 {
     return inputTypes[0];
 }
@@ -269,7 +269,7 @@ const PluginFieldCollection* PPScatterPluginCreator::getFieldNames() noexcept
     return &mFC;
 }
 
-IPluginV2* PPScatterPluginCreator::createPlugin(const char* name, const PluginFieldCollection* fc) noexcept
+IPluginV2* PPScatterPluginCreator::createPlugin(const char* /*name*/, const PluginFieldCollection* fc) noexcept
 {
     const PluginField* fields = fc->fields;
     int nbFields = fc->nbFields;
@@ -293,7 +293,7 @@ IPluginV2* PPScatterPluginCreator::createPlugin(const char* name, const PluginFi
 }
 
 IPluginV2* PPScatterPluginCreator::deserializePlugin(
-    const char* name, const void* serialData, size_t serialLength) noexcept
+    const char* /*name*/, const void* serialData, size_t serialLength) noexcept
 {
     // This object will be deleted when the network is destroyed,
     auto* plugin = new PPScatterPlugin(serialData, serialLength);
